@@ -19,17 +19,30 @@ Input: ransomNote = "aa", magazine = "aab"
 Output: true
 */
 
+import java.util.*;
+
 public class RansomNote {
     public static void main(String[] args) {
         Solution obj = new Solution();
-        String ransomNote = "aa";
-        String magazine = "aab";
+        String ransomNote = "aab";
+        String magazine = "baa";
         System.out.println(obj.canConstruct(ransomNote, magazine));
     }
 }
 
 class Solution {
     public boolean canConstruct(String ransomNote, String magazine) {
-        
+        HashMap<Character, Integer> megaHash = new HashMap<>();
+
+        for(char c : magazine.toCharArray()) {
+            megaHash.put(c, megaHash.getOrDefault(c, 0) + 1);
+        }
+        for(char c : ransomNote.toCharArray()) {
+            if(!megaHash.containsKey(c) || megaHash.get(c) <= 0) {
+                return false;
+            }
+            megaHash.put(c, megaHash.get(c) - 1);
+        }
+        return true;
     }
 }
